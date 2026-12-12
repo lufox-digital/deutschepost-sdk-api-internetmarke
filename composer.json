@@ -8,10 +8,10 @@
     "license": "MIT",
     "authors": [
         {
-            "email": "plugins@netresearch.de",
-            "name": "Netresearch DTT GmbH",
+            "email": "plugins@lufox.de",
+            "name": "Lufox Digital GmbH",
             "role": "Manufacturer",
-            "homepage": "https://www.netresearch.de/"
+            "homepage": "https://www.lufox.de/"
         }
     ],
     "require": {

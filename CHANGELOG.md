@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Require `netresearch/jsonmapper` 6.x.
 - Allow `league/openapi-psr7-validator` 0.24 (development dependency).
+- Name Lufox Digital GmbH as author and copyright holder.
 
 ## 1.0.0
 
