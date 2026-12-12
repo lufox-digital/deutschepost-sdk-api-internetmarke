@@ -13,7 +13,6 @@ use Rector\DeadCode\Rector\Property\RemoveUnusedPrivatePropertyRector;
 use Rector\Php80\Rector\Class_\ClassPropertyAssignToConstructorPromotionRector;
 use Rector\Php81\Rector\Property\ReadOnlyPropertyRector;
 use Rector\Php84\Rector\Param\ExplicitNullableParamTypeRector;
-use Rector\PHPUnit\Set\PHPUnitSetList;
 use Rector\ValueObject\PhpVersion;
 
 return RectorConfig::configure()
@@ -30,9 +29,7 @@ return RectorConfig::configure()
         privatization: true
     )
     ->withPhpSets()
-    ->withSets([
-        PHPUnitSetList::PHPUNIT_100
-    ])
+    ->withComposerBased(phpunit: true)
     ->withRules([
         ExplicitNullableParamTypeRector::class,
     ])

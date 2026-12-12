@@ -28,13 +28,13 @@
         "psr/http-factory-implementation": "^1.0.0",
         "psr/http-message": "^1.0.0 || ^2.0.0",
         "psr/http-message-implementation": "^1.0.0 || ^2.0.0",
-        "netresearch/jsonmapper": "^5.0.0",
+        "netresearch/jsonmapper": "^6.0.0",
         "psr/clock": "^1.0",
         "psr/log": "^2.0.0 || ^3.0.0"
     },
     "require-dev": {
         "fig/log-test": "^1.1.0",
-        "league/openapi-psr7-validator": "^0.22",
+        "league/openapi-psr7-validator": "^0.24",
         "nyholm/psr7": "^1.8.0",
         "php-http/mock-client": "^1.5.0",
         "phpunit/phpunit": "^12.0",
