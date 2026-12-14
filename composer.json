@@ -62,5 +62,10 @@
         "rector": "rector --dry-run",
         "phpstan": "phpstan --xdebug analyze src",
         "lint": "phpcs --exclude=PSR2.Classes.PropertyDeclaration,Generic.Files.LineLength --standard=PSR12 src test"
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-develop": "1.x-dev"
+        }
     }
 }
