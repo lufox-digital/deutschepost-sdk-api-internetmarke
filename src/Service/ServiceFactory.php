@@ -17,6 +17,7 @@ use DeutschePost\Sdk\Internetmarke\Api\UserProfileServiceInterface;
 use DeutschePost\Sdk\Internetmarke\Api\WalletServiceInterface;
 use DeutschePost\Sdk\Internetmarke\Auth\BearerTokenAuthentication;
 use DeutschePost\Sdk\Internetmarke\Auth\TokenProvider;
+use DeutschePost\Sdk\Internetmarke\Http\ClientPlugin\ClientExceptionRedactionPlugin;
 use DeutschePost\Sdk\Internetmarke\Http\ClientPlugin\ErrorPlugin;
 use DeutschePost\Sdk\Internetmarke\Http\RedactingHttpMessageFormatter;
 use DeutschePost\Sdk\Internetmarke\Serializer\JsonSerializer;
@@ -59,9 +60,9 @@ class ServiceFactory implements ServiceFactoryInterface
 
     public function __construct(
         string $clientId,
-        string $clientSecret,
+        #[\SensitiveParameter] string $clientSecret,
         string $username,
-        string $password,
+        #[\SensitiveParameter] string $password,
         private readonly LoggerInterface $logger = new NullLogger(),
         ?ClientInterface $client = null,
         ?RequestFactoryInterface $requestFactory = null,
@@ -209,6 +210,7 @@ class ServiceFactory implements ServiceFactoryInterface
             new ContentLengthPlugin(),
             new LoggerPlugin($this->logger, new RedactingHttpMessageFormatter()),
             new ErrorPlugin(),
+            new ClientExceptionRedactionPlugin(),
         ]);
     }
 

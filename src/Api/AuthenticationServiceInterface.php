@@ -23,8 +23,8 @@ interface AuthenticationServiceInterface
      */
     public function authenticate(
         string $clientId,
-        string $clientSecret,
+        #[\SensitiveParameter] string $clientSecret,
         string $username,
-        string $password,
+        #[\SensitiveParameter] string $password,
     ): AuthTokenInterface;
 }

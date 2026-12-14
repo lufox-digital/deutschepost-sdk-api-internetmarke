@@ -39,9 +39,9 @@ readonly class AuthenticationService implements AuthenticationServiceInterface
      */
     public function authenticate(
         string $clientId,
-        string $clientSecret,
+        #[\SensitiveParameter] string $clientSecret,
         string $username,
-        string $password,
+        #[\SensitiveParameter] string $password,
     ): AuthTokenInterface {
         try {
             // Non-standard OAuth hybrid: uses client_credentials grant type

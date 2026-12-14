@@ -89,6 +89,11 @@ $serviceFactory = new \DeutschePost\Sdk\Internetmarke\Service\ServiceFactory(
 );
 ```
 
+Exception messages, string stack traces and exceptions passed to the logger do
+not contain the credentials or the access token. Stack frame arguments are outside the SDK's control: set
+`zend.exception_ignore_args = On` (the `php.ini-production` default) so that
+`Exception::getTrace()` does not hold the objects that carry them.
+
 ### Retrieve Catalog
 
 Retrieve available page formats and contract products.

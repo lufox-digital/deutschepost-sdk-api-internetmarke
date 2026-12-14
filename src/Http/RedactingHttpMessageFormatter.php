@@ -39,16 +39,6 @@ final class RedactingHttpMessageFormatter implements Formatter
     ];
 
     /**
-     * Form-encoded body parameter names that carry secrets.
-     *
-     * @var list<string>
-     */
-    private const array SENSITIVE_FORM_PARAMS = [
-        'client_secret',
-        'password',
-    ];
-
-    /**
      * JSON response body keys that carry tokens.
      *
      * @var list<string>
@@ -138,7 +128,7 @@ final class RedactingHttpMessageFormatter implements Formatter
         }
 
         if (str_contains($contentType, 'application/x-www-form-urlencoded')) {
-            $body = $this->redactFormParams($body);
+            $body = RequestRedactor::redactFormParams($body);
         }
 
         return $this->truncate($body);
@@ -181,19 +171,6 @@ final class RedactingHttpMessageFormatter implements Formatter
         }
 
         return false;
-    }
-
-    private function redactFormParams(string $body): string
-    {
-        foreach (self::SENSITIVE_FORM_PARAMS as $param) {
-            $body = preg_replace(
-                '/((?:^|&)' . preg_quote($param, '/') . '=)[^&]*/i',
-                '$1' . self::REDACTED,
-                $body,
-            ) ?? $body;
-        }
-
-        return $body;
     }
 
     private function redactJsonTokens(string $body): string

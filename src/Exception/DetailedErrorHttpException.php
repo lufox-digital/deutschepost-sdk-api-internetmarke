@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace DeutschePost\Sdk\Internetmarke\Exception;
 
+use DeutschePost\Sdk\Internetmarke\Http\RequestRedactor;
 use Http\Client\Exception as HttpClientException;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
@@ -29,7 +30,7 @@ class DetailedErrorHttpException extends DetailedServiceException implements Htt
         RequestInterface $request,
         private readonly ResponseInterface $response,
     ) {
-        $this->request = $request->withoutHeader('Authorization');
+        $this->request = RequestRedactor::redact($request);
         parent::__construct($message, $response->getStatusCode());
     }
 

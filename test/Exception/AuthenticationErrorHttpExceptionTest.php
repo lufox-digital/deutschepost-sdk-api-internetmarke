@@ -102,4 +102,26 @@ class AuthenticationErrorHttpExceptionTest extends TestCase
         self::assertTrue($exception->getRequest()->hasHeader('Content-Type'));
         self::assertTrue($exception->getRequest()->hasHeader('Accept'));
     }
+
+    #[Test]
+    public function requestHasCredentialsRedactedFromFormBody(): void
+    {
+        $request = new Request(
+            'POST',
+            '/user',
+            ['Content-Type' => 'application/x-www-form-urlencoded'],
+            'grant_type=client_credentials&client_id=cid&client_secret=probe-secret&username=u&password=probe-password',
+        );
+
+        $exception = new AuthenticationErrorHttpException('Unauthorized', $request, new Response(401));
+
+        self::assertSame(
+            'grant_type=client_credentials&client_id=cid&client_secret=[REDACTED]&username=u&password=[REDACTED]',
+            (string) $exception->getRequest()->getBody(),
+        );
+        self::assertSame(
+            'application/x-www-form-urlencoded',
+            $exception->getRequest()->getHeaderLine('Content-Type'),
+        );
+    }
 }

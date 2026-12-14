@@ -108,4 +108,22 @@ class ServiceFactoryTest extends TestCase
 
         self::assertInstanceOf(WalletServiceInterface::class, $service);
     }
+
+    /**
+     * Credentials passed to the constructor must not show up in stack traces,
+     * e.g. when HTTP client discovery fails inside the constructor.
+     */
+    #[Test]
+    public function credentialParametersAreSensitive(): void
+    {
+        $constructor = new \ReflectionMethod(ServiceFactory::class, '__construct');
+        $sensitive = [];
+        foreach ($constructor->getParameters() as $parameter) {
+            if ($parameter->getAttributes(\SensitiveParameter::class) !== []) {
+                $sensitive[] = $parameter->getName();
+            }
+        }
+
+        self::assertSame(['clientSecret', 'password'], $sensitive);
+    }
 }
