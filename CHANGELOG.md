@@ -5,13 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## Unreleased
+## 1.1.0
 
 ### Changed
 
-- Require `netresearch/jsonmapper` 6.x.
-- Allow `league/openapi-psr7-validator` 0.24 (development dependency).
-- Name Lufox Digital GmbH as author and copyright holder.
+- Updated JsonMapper to 6.x
+- Updated OpenAPI PSR-7 Validator to 0.24
 
 ### Fixed
 
